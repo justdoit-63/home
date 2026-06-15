@@ -38,8 +38,8 @@ public class SecurityConfig {
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(customOAuth2UserService)
                         )
-                        .defaultSuccessUrl("/api/auth/me", true)
-                        .failureUrl("/login?error=true")
+                        .defaultSuccessUrl("http://localhost:5173/dashboard", true)
+                        .failureUrl("http://localhost:5173/login?error=true")
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
