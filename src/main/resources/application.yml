@@ -2,6 +2,7 @@ spring:
   application:
     name: home
 
+
   # MySQL Database
   datasource:
     url: jdbc:mysql://localhost:3306/caffeine_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
