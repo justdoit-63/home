@@ -16,17 +16,37 @@ import java.util.Map;
 public class AuthController {
 
     @GetMapping("/me")
-    public Map<String, Object> getCurrentUser(@AuthenticationPrincipal OAuth2User principal) {
+    public Map<String, Object> getCurrentUser(
+            @AuthenticationPrincipal OAuth2User principal) {
 
         if (principal == null) {
             throw new UnauthorizedException();
         }
 
+        String name = principal.getAttribute("name");
+        String email = principal.getAttribute("email");
+
+        String picture = principal.getAttribute("picture");
+
+        if (picture == null) {
+            picture = principal.getAttribute("avatar_url");
+        }
+
+        if (name == null) {
+            name = principal.getAttribute("login");
+        }
+
         Map<String, Object> response = new HashMap<>();
-        response.put("name", principal.getAttribute("name"));
-        response.put("email", principal.getAttribute("email"));
-        response.put("login", principal.getAttribute("login")); // GitHub username, useful fallback
-        response.put("attributes", principal.getAttributes());
+
+        response.put("name", name);
+        response.put("email", email);
+        response.put("picture", picture);
+
+        // Temporary RPG data
+        response.put("level", 1);
+        response.put("xp", 0);
+        response.put("gold", 0);
+        response.put("streak", 0);
 
         return response;
     }

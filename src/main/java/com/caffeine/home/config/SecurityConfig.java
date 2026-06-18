@@ -28,7 +28,7 @@ public class SecurityConfig {
                         .configurationSource(corsConfigurationSource)       // add this
                 )
                 .csrf(csrf -> csrf
-                        .ignoringRequestMatchers("/api/**")
+                        .ignoringRequestMatchers("/api/**", "/logout")
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/error", "/public/**", "/actuator/health").permitAll()
@@ -43,7 +43,9 @@ public class SecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/")
+                        .logoutSuccessHandler((request, response, authentication) -> {
+                            response.setStatus(200);
+                        })
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")
